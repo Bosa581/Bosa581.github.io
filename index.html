@@ -7,6 +7,7 @@
   <title>Orobosa Igbinovia — Portfolio</title>
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
+  <script src="space.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -23,10 +24,22 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="name">
       <div class="shell hero-inner">
-        <div class="field" aria-hidden="true"></div>
+        <canvas class="space-trails" aria-hidden="true"></canvas>
+        <div class="crows" aria-hidden="true">
+          <span class="crow"></span>
+          <span class="crow"></span>
+          <span class="crow"></span>
+        </div>
+        <button class="motion-toggle" type="button" hidden>Pause motion</button>
+        <div class="itachi-scene">
+          <div class="itachi" role="img" aria-label="Illustration of Itachi Uchiha">
+            <img class="itachi-light" src="itachi-light.png" width="288" height="288" alt="">
+            <img class="itachi-dark" src="itachi.png" width="288" height="288" alt="">
+          </div>
+        </div>
         <div class="intro">
-          <p class="label">COMPUTER SCIENCE · UMASS LOWELL</p>
-          <p class="statement">When I’m curious about something, I usually end up building a project around it.</p>
+          <p class="label">UMASS LOWELL · COMPUTER SCIENCE</p>
+          <p class="statement">I build things I’m curious about.</p>
           <a class="button" href="#work">View projects <span aria-hidden="true">↓</span></a>
         </div>
         <h1 id="name"><span>Orobosa</span> <span>Igbinovia</span></h1>

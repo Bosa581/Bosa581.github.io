@@ -6,7 +6,6 @@
   --blue: #203dcc;
   --line: #b9cde3;
   --wash: #d7eaff;
-  --dot: #c9dff2;
   --gutter: clamp(20px, 4vw, 56px);
   --section-space: clamp(64px, 9vw, 128px);
   --ease: cubic-bezier(.2, .7, .25, 1);
@@ -20,7 +19,6 @@
   --blue: #8c9dff;
   --line: #34483c;
   --wash: #141f19;
-  --dot: #263a30;
 }
 
 * { box-sizing: border-box; }
@@ -42,16 +40,85 @@ h1, h2, h3, p { margin: 0; }
 .header a:hover { color: var(--blue); }
 .brand { font-size: 1.65rem; font-weight: 800; letter-spacing: -.09em; }
 .brand span { color: var(--blue); }
-.hero { overflow: hidden; border-block: 1px solid var(--line); background: radial-gradient(circle, var(--dot) 1px, transparent 1.2px) 0 0 / 16px 16px; }
-.hero-inner { position: relative; isolation: isolate; padding-block: clamp(100px, 14vw, 190px) 24px; }
+.hero {
+  --paper: #080f26;
+  --ink: #f3f7ff;
+  --muted: #b9c8e9;
+  --blue: #a3b8ff;
+  --line: #354665;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--ink);
+  border-block: 1px solid var(--line);
+  background: radial-gradient(ellipse at 72% 44%, #1b3766, var(--paper) 65%);
+}
+.space-trails { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.motion-toggle { position: absolute; top: 16px; right: var(--gutter); z-index: 1; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; }
+.motion-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.itachi-scene { position: absolute; top: 44%; right: var(--gutter); width: clamp(160px, 24vw, 300px); transform: translateY(-50%); pointer-events: none; }
+.itachi { aspect-ratio: 1.12; overflow: hidden; mask-image: linear-gradient(#000 86%, transparent); }
+.itachi img { display: block; width: 100%; height: auto; transform: scale(1.22); transform-origin: 50% 22%; }
+.itachi .itachi-dark, :root[data-theme="dark"] .itachi .itachi-light { display: none; }
+:root[data-theme="dark"] .itachi .itachi-dark { display: block; }
+.crows {
+  display: none;
+  position: absolute;
+  inset: 8% 3% 25% 25%;
+  z-index: -1;
+  pointer-events: none;
+  --flight-x: clamp(42px, 13vw, 180px);
+  --flight-y: clamp(16px, 5vw, 65px);
+}
+:root[data-theme="dark"] .crows { display: block; }
+.crow {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  aspect-ratio: 2;
+  filter: drop-shadow(0 0 2px #8299c7);
+  animation:
+    crow-entrance 760ms var(--ease) var(--delay) both,
+    crow-flight var(--flight-time) ease-in-out calc(760ms + var(--delay)) infinite;
+}
+.crow::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #030711;
+  clip-path: polygon(0 8%, 13% 15%, 24% 32%, 36% 37%, 45% 49%, 49% 35%, 55% 31%, 66% 35%, 59% 44%, 67% 43%, 83% 15%, 100% 0, 93% 25%, 83% 42%, 88% 42%, 72% 61%, 61% 68%, 54% 68%, 56% 90%, 42% 100%, 42% 71%, 29% 67%, 13% 48%, 21% 48%, 7% 30%);
+  animation: crow-wings var(--wing-time) ease-in-out var(--delay) infinite;
+}
+.crow:nth-child(1) { --x: 9%; --y: 66%; --size: clamp(40px, 7vw, 100px); --delay: 0ms; --tilt: -17deg; --flight-time: 7.2s; --wing-time: 540ms; }
+.crow:nth-child(2) { --x: 38%; --y: 37%; --size: clamp(32px, 5.5vw, 78px); --delay: 80ms; --tilt: 8deg; --flight-time: 8.1s; --wing-time: 630ms; }
+.crow:nth-child(3) { --x: 70%; --y: 19%; --size: clamp(26px, 4vw, 58px); --delay: 160ms; --tilt: -9deg; --flight-time: 6.7s; --wing-time: 490ms; }
+.hero[data-motion="paused"] .crow, .hero[data-motion="paused"] .crow::before {
+  animation-play-state: paused;
+}
+@keyframes crow-entrance {
+  from { opacity: 0; transform: translate(150%, 130%) scale(.35) rotate(var(--tilt)); }
+  to { opacity: .72; transform: translate(0) scale(1) rotate(var(--tilt)); }
+}
+@keyframes crow-wings {
+  50% { transform: scaleY(.42) skewX(-10deg); }
+}
+@keyframes crow-flight {
+  0%, 100% { transform: rotate(var(--tilt)); }
+  25% { transform: translate(var(--flight-x), calc(var(--flight-y) * -.55)) rotate(calc(var(--tilt) + 10deg)); }
+  50% { transform: translate(calc(var(--flight-x) * .55), calc(-1 * var(--flight-y))) rotate(var(--tilt)); }
+  75% { transform: translate(calc(var(--flight-x) * -.35), calc(var(--flight-y) * -.35)) rotate(calc(var(--tilt) - 8deg)); }
+}
+.hero .intro { text-shadow: 0 1px 8px var(--paper), 0 1px 16px var(--paper); }
+.hero .button { text-shadow: none; }
+.hero-inner { padding-block: clamp(100px, 14vw, 190px) 24px; }
 .intro { width: min(100%, 390px); position: relative; }
 .label { color: var(--muted); font: 700 .75rem/1.5 Arial, sans-serif; letter-spacing: .09em; }
 .statement { margin-block: 12px 24px; font-size: clamp(1.75rem, 4vw, 3.15rem); font-weight: 700; line-height: 1.02; letter-spacing: -.055em; text-wrap: balance; }
 .button { display: inline-flex; gap: 24px; align-items: center; border-radius: 99px; background: var(--blue); color: var(--paper); padding: 8px 8px 8px 16px; font-weight: 700; text-decoration: none; }
 .button span { display: grid; place-items: center; width: 32px; height: 32px; background: var(--paper); color: var(--ink); border-radius: 50%; }
 .button:hover { background: var(--ink); }
-.field { position: absolute; z-index: -1; inset: 4% -7% 9% 48%; background: radial-gradient(circle, var(--blue) 1.05px, transparent 1.2px) 0 0 / 4px 4px; clip-path: polygon(0 69%, 21% 19%, 38% 19%, 55% 47%, 78% 2%, 100% 2%, 100% 26%, 59% 91%, 43% 91%, 26% 62%, 13% 91%); animation: field-in 850ms var(--ease) both; }
-@keyframes field-in { from { opacity: 0; transform: translate(3%, 2%); } to { opacity: .75; transform: none; } }
 h1 { margin-top: clamp(48px, 8vw, 108px); border-top: 1px solid var(--line); padding-top: .11em; font-size: clamp(2.6rem, 9.7vw, 9rem); line-height: .98; letter-spacing: -.085em; }
 h1 span { display: inline-block; text-shadow: 0 0 .08em var(--paper), 0 0 .16em var(--paper); }
 .section { padding-block: var(--section-space); }
@@ -82,10 +149,10 @@ dd { margin: 0 0 12px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; }
 
 @media (max-width: 720px) {
-  .hero-inner { padding-top: 64px; }
-  .field { inset: 3% -24% 13% 48%; }
-  .intro { padding-right: 12px; }
-  .intro .statement { background: var(--paper); }
+  .hero-inner { padding-top: 82px; }
+  .intro { width: min(58%, 390px); }
+  .itachi-scene { width: clamp(100px, 33vw, 190px); right: 10px; top: 42%; }
+  .crows { inset: 13% 4% 30% 30%; }
   h1 { font-size: clamp(2.6rem, 12vw, 5rem); }
   .project { grid-template-columns: 1fr; }
   .project { gap: 6px; }
@@ -98,7 +165,8 @@ dd { margin: 0 0 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .field { animation: none; opacity: .75; }
   .project h3 span { transition: none; }
   .project a:hover span { transform: none; }
+  .crow, .crow::before { animation: none; }
+  .crow { opacity: .72; transform: rotate(var(--tilt)); }
 }
