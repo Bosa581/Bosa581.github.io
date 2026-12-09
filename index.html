@@ -39,7 +39,7 @@
         </div>
         <div class="intro">
           <p class="label">UMASS LOWELL · COMPUTER SCIENCE</p>
-          <p class="statement">I build things I’m curious about.</p>
+          <p class="statement">I build machine learning systems that translate, classify, and retrieve language.</p>
           <a class="button" href="#work">View projects <span aria-hidden="true">↓</span></a>
         </div>
         <h1 id="name"><span>Orobosa</span> <span>Igbinovia</span></h1>
@@ -52,8 +52,8 @@
         <div>
           <h3>PID-Inspired Transformer for Machine Translation</h3>
           <p class="project-meta">Python, PyTorch · October 2026–present</p>
-          <p>Developed a Partial Information Decomposition (PID)-inspired Transformer for English-to-German machine translation. Implemented staged training with denoising language encoders, redundancy translation, synergy modeling, and orthogonality constraints.</p>
-          <p>Compared models across training dataset sizes to study performance and generalization. Evaluated translation quality and learned representations using BLEU, chrF, BERTScore, CKA, and decoder-input ablation studies.</p>
+          <p>A research project evaluating whether a PID-based Transformer can match or outperform a standard Transformer on English-to-German translation.</p>
+<figure class="project-visual"><figcaption>Translation architecture</figcaption><ol class="pipeline"><li>English text</li><li>Language encoders</li><li>Redundancy + synergy</li><li>German translation</li></ol><p class="visual-note">Conceptual workflow · English to German</p></figure><details class="case-study"><summary>Explore the translation case study</summary><div class="case-body"><h4>The question</h4><p>Can a Partial Information Decomposition (PID)-based Transformer model match or exceed the performance of a standard Transformer on a language translation task, using English-to-German translation as the test case?</p><h4>Approach</h4><p>Implemented staged training: denoising language encoders, redundancy translation, and synergy modeling, with orthogonality constraints. Compared training dataset sizes to investigate generalization.</p><h4>Evaluation</h4><p>Evaluated translation quality with BLEU, chrF, and BERTScore. Used CKA to examine learned representations and decoder-input ablations to study which components contribute to the output.</p><h4>Current status</h4><p>Research in progress. This overview describes the experimental approach; comparative scores and conclusions are not published here yet.</p></div></details>
         </div>
       </article>
       <article class="project">
@@ -61,35 +61,37 @@
         <div>
           <h3>Anotherpedia Search Ranking Model</h3>
           <p class="project-meta">Python, LightGBM, NumPy · October–November 2026</p>
-          <p>Collaborated on a machine learning ranking pipeline using 9,830 query–article pairs and 2,647 articles. Developed token overlap, Jaccard similarity, and exact-match features for LambdaMART. Built a TF-IDF baseline and evaluated ranking performance using MRR and MAP.</p>
+          <p>A collaborative search project that learns to rank articles by their relevance to a query.</p>
+<figure class="project-visual"><figcaption>Search ranking pipeline</figcaption><ol class="pipeline"><li>Query + articles</li><li>Overlap features</li><li>LambdaMART</li><li>Ranked results</li></ol><p class="visual-note">9,830 query–article pairs · 2,647 articles</p></figure><details class="case-study"><summary>Explore the ranking approach</summary><div class="case-body"><h4>Goal</h4><p>Rank articles by their relevance to a search query.</p><h4>Approach</h4><p>The ranking pipeline uses token overlap, Jaccard similarity, and exact-match features with LambdaMART to order candidate articles.</p><h4>Evaluation</h4><p>Built a TF-IDF baseline and evaluated LambdaMART ranking with MRR and MAP, which measure how effectively relevant articles appear near the top of search results.</p></div></details>
         </div>
       </article>
       <article class="project">
         <p class="label">TEXT CLASSIFICATION</p>
         <div>
-          <h3><a href="https://github.com/Bosa581/Deep-Average-Network">Deep Averaging Network for Text Classification <span aria-hidden="true">↗</span></a></h3>
+          <h3><a href="https://github.com/Bosa581/Deep-Average-Network">Deep Averaging Network for Text Classification</a></h3>
           <p class="project-meta">Python, PyTorch, NLTK · October 2026</p>
-          <p>Implemented a Deep Averaging Network with word embeddings, mean pooling, ReLU, and dropout. Trained models using cross-entropy loss, Adamax optimization, and gradient clipping.</p>
-          <p>Achieved 89.67% test accuracy across 11 quizbowl question categories and analyzed misclassification patterns.</p>
+          <p>A neural text classifier that predicts quizbowl question categories from averaged word embeddings.</p>
+<figure class="project-visual"><figcaption>Text classification architecture</figcaption><ol class="pipeline"><li>Question text</li><li>Word embeddings</li><li>Mean pooling</li><li>11 categories</li></ol><p class="visual-note">89.67% test accuracy · Quizbowl classification</p></figure><details class="case-study"><summary>Explore the classifier</summary><div class="case-body"><h4>From words to a prediction</h4><p>Averaged word embeddings into a question representation, then used a network with ReLU and dropout to predict one of 11 quizbowl categories.</p><h4>Training and results</h4><p>Used cross-entropy loss, Adamax, and gradient clipping. The model achieved 89.67% test accuracy; misclassification analysis examined the remaining errors.</p></div></details><a class="project-link" href="https://github.com/Bosa581/Deep-Average-Network">View code</a>
         </div>
       </article>
       <article class="project">
         <p class="label">SOFTWARE ENGINEERING</p>
         <div>
-          <h3><a href="https://github.com/Bosa581/SockAI">SockAI <span aria-hidden="true">↗</span></a></h3>
-          <p class="project-meta">Python, sockets, LLaMA 3 API · June 2025</p>
-          <p>Developed an LLM assistant with local Qwen and remote Groq API inference. Used 4-bit BitsAndBytes quantization for CUDA-accelerated inference and implemented WebSocket communication for real-time interactions between clients and LLMs.</p>
+          <h3><a href="https://github.com/Bosa581/SockAI">SockAI</a></h3>
+          <p class="project-meta">Python, WebSockets, Qwen, Groq API · June 2025</p>
+          <p>A conversational assistant that connects clients to locally hosted or remote language models.</p>
+<figure class="project-visual"><figcaption>SockAI architecture</figcaption><ol class="pipeline"><li>Client message</li><li>WebSocket connection</li><li>Local Qwen / Groq API</li><li>Assistant response</li></ol><p class="visual-note">System overview · Local and remote inference</p></figure><details class="case-study"><summary>Explore the assistant architecture</summary><div class="case-body"><h4>Connecting the pieces</h4><p>Implemented WebSocket communication between clients and language models, supporting local Qwen inference and remote inference through the Groq API.</p><h4>Running locally</h4><p>Used 4-bit BitsAndBytes quantization for CUDA-accelerated inference, reducing the memory needed to load model weights.</p></div></details><a class="project-link" href="https://github.com/Bosa581/SockAI">View code</a>
         </div>
       </article>
       <div class="more">
         <h3>More on GitHub</h3>
         <ul>
-          <li><a href="https://github.com/Bosa581/LanguageModel">LanguageModel</a></li>
-          <li><a href="https://github.com/Bosa581/Neural-network-from-scratch">Neural Network from Scratch</a></li>
-          <li><a href="https://github.com/Bosa581/LogisticRegression">Logistic Regression</a></li>
-          <li><a href="https://github.com/Bosa581/Support-Vector-Machine">Support Vector Machine</a></li>
-          <li><a href="https://github.com/Bosa581/ResumeAnalyzer">ResumeAnalyzer</a></li>
-          <li><a href="https://github.com/Bosa581?tab=repositories">All public repositories ↗</a></li>
+          <li><a href="https://github.com/Bosa581/LanguageModel">LanguageModel</a><p>A bigram language model comparing five probability estimation methods using sentence perplexity.</p></li>
+          <li><a href="https://github.com/Bosa581/Neural-network-from-scratch">Neural Network from Scratch</a><p>A NumPy neural network with manually implemented forward propagation, backpropagation, and gradient descent.</p></li>
+          <li><a href="https://github.com/Bosa581/LogisticRegression">Logistic Regression</a><p>A sentiment classifier built from scratch with TF-IDF features and stochastic gradient descent.</p></li>
+          <li><a href="https://github.com/Bosa581/Support-Vector-Machine">Support Vector Machine</a><p>An implementation for calculating SVM weights, identifying support vectors, and detecting margin violations.</p></li>
+          <li><a href="https://github.com/Bosa581/ResumeAnalyzer">ResumeAnalyzer</a><p>A Flask app that compares resumes with job descriptions using TF-IDF and cosine similarity.</p></li>
+          <li><a href="https://github.com/Bosa581?tab=repositories">All public repositories</a></li>
         </ul>
       </div>
     </section>
@@ -98,16 +100,15 @@
         <h2 id="about-title">About me</h2>
         <div class="about-profile">
           <div>
-            <p class="statement">I’m a computer science major at UMass Lowell focused on AI and machine learning.</p>
-            <p>I’m especially interested in natural language processing, including text classification, language modeling, and machine translation. My projects include building text classifiers and Transformer-based translation models, exploring search ranking, and evaluating model performance.</p>
-            <p>Outside of school and work, I enjoy anime, chess, music, and working out.</p>
+            <p class="statement">I’m a computer science student focused on AI and machine learning.</p>
+            <p>I&#39;m especially interested in natural language processing, including text classification, language modeling, and machine translation. My projects include building text classifiers and Transformer-based translation models, exploring search ranking, and evaluating model performance.</p><div class="currently"><h3>Currently exploring</h3><p>How language models represent information, and how translation quality changes with training data and model design.</p></div><p>Outside of school and work, I enjoy anime, music, and working out.</p>
           </div>
           <img class="portrait" src="portrait.jpg" alt="Orobosa Igbinovia" width="720" height="720" loading="lazy">
         </div>
       </div>
     </section>
     <section class="shell section" id="resume" aria-labelledby="resume-title">
-      <div class="section-heading"><h2 id="resume-title">Résumé</h2></div>
+      <div class="section-heading"><h2 id="resume-title">Résumé</h2><a class="project-link" href="resume.html">Print / save résumé as PDF ↗</a></div>
       <div class="project">
         <h3>Experience</h3>
         <dl>
@@ -141,7 +142,8 @@
   </main>
   <footer class="shell section footer" id="contact">
     <h2>Get in touch</h2>
-    <div class="footer-links"><a href="https://www.linkedin.com/in/oigbinovia73/">LinkedIn ↗</a><a href="https://github.com/Bosa581">GitHub ↗</a></div>
+    <p>Interested in my work? Send me a message.</p>
+    <div class="footer-links"><a href="mailto:orobosa581@gmail.com">orobosa581@gmail.com ↗</a><a href="https://www.linkedin.com/in/oigbinovia73/">LinkedIn ↗</a><a href="https://github.com/Bosa581">GitHub ↗</a></div>
   </footer>
 </body>
 </html>

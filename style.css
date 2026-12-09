@@ -133,8 +133,6 @@ h3 { font-size: clamp(1.25rem, 2.4vw, 2rem); line-height: 1.15; letter-spacing: 
 .project .project-meta { font-size: .875rem; font-weight: 700; }
 .project h3 a { text-decoration-thickness: 1px; }
 .project a:hover, .more a:hover, .footer a:hover { color: var(--blue); }
-.project h3 span { color: var(--blue); display: inline-block; transition: transform 180ms var(--ease); }
-.project a:hover span { transform: translate(2px, -2px); }
 .more { margin-top: 36px; }
 .more ul { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 0; padding-left: 0; list-style: none; }
 .more a, .footer-links a { display: inline-flex; min-height: 44px; align-items: center; }
@@ -147,6 +145,44 @@ h3 { font-size: clamp(1.25rem, 2.4vw, 2rem); line-height: 1.15; letter-spacing: 
 dt { font-weight: 700; }
 dd { margin: 0 0 12px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; }
+
+.hero .intro { width: min(62%, 620px); }
+.project > div { min-width: 0; }
+.project-visual { margin: 24px 0; padding: clamp(16px, 3vw, 28px); background: var(--wash); border-left: 3px solid var(--blue); }
+.project-visual figcaption { font-weight: 700; margin-bottom: 20px; }
+.pipeline { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.pipeline li { position: relative; border-top: 2px solid var(--blue); padding-top: 12px; font-size: .95rem; font-weight: 700; }
+.project .visual-note { font-size: .875rem; margin-top: 20px; }
+.case-study { border-block: 1px solid var(--line); margin-top: 20px; }
+.case-study summary { padding: 16px 0; cursor: pointer; font-weight: 700; color: var(--blue); }
+.case-study summary:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.case-body { padding: 0 0 24px; }
+.case-body h4 { font-size: 1rem; margin: 20px 0 0; }
+.project-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: 12px; font-weight: 700; color: var(--blue); }
+.currently { border-left: 3px solid var(--blue); padding-left: 20px; margin-block: 28px; }
+.currently h3 { font-size: 1.2rem; }
+.currently p { margin-top: 12px; }
+.resume-toolbar { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding-block: 24px; }
+.resume-page h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin-top: 32px; border: 0; letter-spacing: -.05em; }
+.resume-page main > p { margin-top: 12px; }
+.resume-page .section { padding-block: 32px; }
+@media (max-width: 720px) {
+  .hero .intro { width: 64%; }
+  .hero .statement { font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.12; }
+  .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+}
+@media print {
+  :root { --paper: #fff; --ink: #111; --muted: #333; --line: #ccc; --blue: #111; }
+  .resume-toolbar { display: none; }
+  .resume-page { font-size: 10pt; }
+  .resume-page .shell { width: 100%; }
+  .resume-page h1 { margin: 0; font-size: 26pt; }
+  .resume-page .project { grid-template-columns: 120px 1fr; padding-block: 12px; }
+  .resume-page h3 { font-size: 13pt; }
+  .resume-page dt { break-after: avoid; }
+  .resume-page dd { break-inside: avoid; }
+  @page { margin: 16mm; }
+}
 
 @media (max-width: 720px) {
   .hero-inner { padding-top: 82px; }
@@ -165,8 +201,13 @@ dd { margin: 0 0 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .project h3 span { transition: none; }
-  .project a:hover span { transform: none; }
   .crow, .crow::before { animation: none; }
   .crow { opacity: .72; transform: rotate(var(--tilt)); }
 }
+
+/* Repository descriptions stay readable in the editorial project list. */
+.more ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
+.more li { min-width: 0; }
+.more li p { color: var(--muted); max-width: 54ch; }
+.more li:last-child { grid-column: 1 / -1; }
+@media (max-width: 720px) { .more ul { grid-template-columns: 1fr; gap: 20px; } }
